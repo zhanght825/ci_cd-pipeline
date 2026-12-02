@@ -1,0 +1,19 @@
+trigger:
+  push:
+    branches:
+      - main
+jobs:
+  steps:
+
+    # 1, install dependece: 
+      npm i express@4.16.0
+      npm i lodash@4.17.10
+
+    # 2, npm audit
+      npm audit
+
+    # 3, npm update
+      npm updatee
+
+    # 3, npm run 
+      node index.js
