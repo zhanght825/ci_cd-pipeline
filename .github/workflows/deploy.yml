@@ -1,23 +1,45 @@
+name: Security Testing
+
 on:
   push:
     branches:
       - main
+
 jobs:
   security-test:
     runs-on: ubuntu-latest
+
     steps:
-   
+      # 1. Checkout source code
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      # 1, install dependece: 
-        npm ci
-   
-      # 2, npm audit
-        npm audit
-   
-      # 3, npm update
-        npm audit fix 
-        npm update
+      # 2. Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
-   
-      # 3, npm run 
-        node index.js
+      # 3. Install dependencies
+      - name: Install dependencies
+        run: |
+          npm i express@4.16.0
+          npm i lodash@4.17.10
+
+      # 4. Security audit
+      - name: Security audit
+        run: npm audit
+        continue-on-error: true
+
+      # 5. Update dependencies
+      - name: Update dependencies
+        run: npm update
+
+      # 6. Check vulnerabilities again
+      - name: Security audit again
+        run: npm audit
+        continue-on-error: true
+
+      # 7. Run application
+      - name: Run application
+        run: node index.js
